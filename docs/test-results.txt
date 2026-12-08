@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: signature and hash
+ok 1 - signature and hash
+  ---
+  duration_ms: 13.491988
+  type: 'test'
+  ...
+# Subtest: zip roundtrip
+ok 2 - zip roundtrip
+  ---
+  duration_ms: 3.359888
+  type: 'test'
+  ...
+# Subtest: corrupt entry rejected
+ok 3 - corrupt entry rejected
+  ---
+  duration_ms: 0.299891
+  type: 'test'
+  ...
+# Subtest: unsafe paths rejected
+ok 4 - unsafe paths rejected
+  ---
+  duration_ms: 0.244224
+  type: 'test'
+  ...
+# Subtest: comparison
+ok 5 - comparison
+  ---
+  duration_ms: 0.405989
+  type: 'test'
+  ...
+# Subtest: encryption roundtrip and tamper
+ok 6 - encryption roundtrip and tamper
+  ---
+  duration_ms: 843.611294
+  type: 'test'
+  ...
+# Subtest: PDF boundary candidate
+ok 7 - PDF boundary candidate
+  ---
+  duration_ms: 1.593362
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1005.376317
