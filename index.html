@@ -1,1 +1,1095 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Restora | Inspect. Recover. Protect.</title><link rel="stylesheet" href="style.css"></head><body><header><a href="./" class="brand">◈ restora.</a><span>LOCAL PROCESSING / NO UPLOADS</span></header><main><section class="hero"><p class="eyebrow">DATA RESILIENCE TOOLKIT</p><h1>Give your data<br>a second chance.</h1><p>Inspect files, salvage readable archive entries and protect your backups. Your selected files stay in this browser.</p></section><nav id="tools" aria-label="Tools"></nav><section class="panel"><h2 id="heading"></h2><p id="description"></p><form id="form"><label id="filelabel" for="files">Select files</label><input id="files" type="file" multiple required><div id="extra"></div><button id="run">Run analysis</button></form><p id="status" role="status"></p><div id="results"></div><div id="downloads"></div></section><section class="notice"><h2>Know the limits</h2><p>Use only files you own or have permission to process. This student prototype cannot recover deleted disk data, bypass passwords or guarantee document repair. PDF recovery is boundary extraction only. ZIP support requires a readable central directory. Use synthetic files for academic testing. Keep independent copies of important data.</p></section></main><footer>RESTORA · Application security & backup assurance · Student prototype</footer><script type="module" src="app.mjs"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Restora is a privacy-first file recovery, integrity verification and secure backup platform. Inspect, recover and protect your files directly in your browser."
+    >
+
+    <meta name="theme-color" content="#0f172a">
+
+    <meta
+        http-equiv="Content-Security-Policy"
+        content="
+            default-src 'none';
+            script-src 'self';
+            style-src 'self';
+            img-src 'self' data:;
+            font-src 'self';
+            worker-src 'self';
+            connect-src 'none';
+            object-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            media-src 'none';
+            frame-src 'none';
+        "
+    >
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Restora — Inspect. Recover. Protect.</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script type="module" src="./app.mjs"></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#workspace">
+        Skip to tools
+    </a>
+
+    <!-- ==============================================
+         NAVIGATION
+    =============================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-inner">
+
+            <a
+                href="#home"
+                class="brand"
+                aria-label="Restora home"
+            >
+                <span class="brand-icon" aria-hidden="true">
+                    R
+                </span>
+
+                <span class="brand-name">
+                    restora<span class="brand-dot">.</span>
+                </span>
+            </a>
+
+            <nav
+                class="main-navigation"
+                aria-label="Main navigation"
+            >
+                <a href="#home">Home</a>
+                <a href="#workspace">Tools</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#security">Security</a>
+            </nav>
+
+            <div class="privacy-indicator">
+                <span
+                    class="indicator-dot"
+                    aria-hidden="true"
+                ></span>
+
+                Local processing
+            </div>
+
+        </div>
+
+    </header>
+
+    <main id="home">
+
+        <!-- ==========================================
+             HERO SECTION
+        =========================================== -->
+
+        <section class="hero">
+
+            <div class="container hero-inner">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        Privacy-first file utilities
+                    </div>
+
+                    <h1>
+                        Give your data
+                        <span class="hero-accent">
+                            a second chance.
+                        </span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Inspect unknown files, recover readable
+                        archive contents, verify your backups
+                        and protect important data with secure,
+                        browser-based tools.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a
+                            class="button button-primary"
+                            href="#workspace"
+                        >
+                            Explore tools
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a
+                            class="button button-secondary"
+                            href="#security"
+                        >
+                            Our security approach
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust">
+
+                        <span>No file uploads</span>
+
+                        <span>No account required</span>
+
+                        <span>Free to use</span>
+
+                    </div>
+
+                </div>
+
+                <aside
+                    class="hero-panel"
+                    aria-label="Restora capabilities"
+                >
+
+                    <div class="hero-panel-header">
+
+                        <span class="panel-label">
+                            Your files. Your control.
+                        </span>
+
+                        <span class="local-badge">
+                            Browser-local
+                        </span>
+
+                    </div>
+
+                    <div class="capability-item">
+
+                        <div
+                            class="capability-icon"
+                            aria-hidden="true"
+                        >
+                            01
+                        </div>
+
+                        <div>
+                            <h2>Inspect</h2>
+
+                            <p>
+                                Understand file formats,
+                                signatures and integrity.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="capability-item">
+
+                        <div
+                            class="capability-icon"
+                            aria-hidden="true"
+                        >
+                            02
+                        </div>
+
+                        <div>
+                            <h2>Recover</h2>
+
+                            <p>
+                                Extract verified archive entries
+                                and supported PDF candidates.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="capability-item">
+
+                        <div
+                            class="capability-icon"
+                            aria-hidden="true"
+                        >
+                            03
+                        </div>
+
+                        <div>
+                            <h2>Protect</h2>
+
+                            <p>
+                                Create encrypted backups
+                                and verify restored files.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="hero-panel-footer">
+                        File processing stays on your device.
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             SECURITY HIGHLIGHTS
+        =========================================== -->
+
+        <section
+            class="trust-strip"
+            aria-label="Security features"
+        >
+
+            <div class="container trust-grid">
+
+                <div class="trust-item">
+                    <strong>SHA-256</strong>
+                    <span>File integrity</span>
+                </div>
+
+                <div class="trust-item">
+                    <strong>AES-256-GCM</strong>
+                    <span>Authenticated encryption</span>
+                </div>
+
+                <div class="trust-item">
+                    <strong>Web Workers</strong>
+                    <span>Background processing</span>
+                </div>
+
+                <div class="trust-item">
+                    <strong>Browser-local</strong>
+                    <span>No server-side file storage</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             TOOL WORKSPACE
+        =========================================== -->
+
+        <section
+            id="workspace"
+            class="workspace-section"
+            aria-labelledby="workspace-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        Restora toolkit
+                    </div>
+
+                    <h2 id="workspace-title">
+                        What would you like to do?
+                    </h2>
+
+                    <p>
+                        Choose a tool to inspect, recover,
+                        verify or protect your files.
+                    </p>
+
+                </div>
+
+                <div class="workspace-layout">
+
+                    <!-- Tool navigation -->
+
+                    <aside class="tool-sidebar">
+
+                        <div class="sidebar-heading">
+                            <h3>All tools</h3>
+
+                            <p>
+                                Select an operation
+                            </p>
+                        </div>
+
+                        <nav
+                            id="tools"
+                            class="tool-navigation"
+                            aria-label="Available tools"
+                        >
+                            <!-- Populated by app.mjs -->
+                        </nav>
+
+                        <div class="sidebar-note">
+
+                            <strong>
+                                Private by design
+                            </strong>
+
+                            <p>
+                                Selected files are processed
+                                locally rather than uploaded
+                                to a recovery server.
+                            </p>
+
+                        </div>
+
+                    </aside>
+
+                    <!-- Active tool -->
+
+                    <div class="workspace-main">
+
+                        <section
+                            class="tool-panel"
+                            aria-labelledby="heading"
+                        >
+
+                            <div class="tool-panel-header">
+
+                                <div>
+
+                                    <span class="panel-label">
+                                        Active tool
+                                    </span>
+
+                                    <h2 id="heading">
+                                        File Inspector
+                                    </h2>
+
+                                </div>
+
+                                <span class="local-badge">
+                                    Local processing
+                                </span>
+
+                            </div>
+
+                            <p
+                                id="description"
+                                class="tool-description"
+                            >
+                                Identify file formats and
+                                calculate integrity fingerprints.
+                            </p>
+
+                            <!-- Processing form -->
+
+                            <form id="form">
+
+                                <div class="upload-area">
+
+                                    <div
+                                        class="upload-symbol"
+                                        aria-hidden="true"
+                                    >
+                                        <svg
+                                            width="36"
+                                            height="36"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path
+                                                d="M12 16V4"
+                                            />
+
+                                            <path
+                                                d="m7 9 5-5 5 5"
+                                            />
+
+                                            <path
+                                                d="M4 16v4h16v-4"
+                                            />
+                                        </svg>
+                                    </div>
+
+                                    <label
+                                        id="filelabel"
+                                        for="files"
+                                        class="upload-label"
+                                    >
+                                        Select files
+                                    </label>
+
+                                    <p class="upload-description">
+                                        Choose files from your
+                                        device to begin.
+                                    </p>
+
+                                    <input
+                                        id="files"
+                                        name="files"
+                                        type="file"
+                                        multiple
+                                        required
+                                        aria-describedby="file-help"
+                                    >
+
+                                    <p
+                                        id="file-help"
+                                        class="field-hint"
+                                    >
+                                        Standard input limit:
+                                        10 MiB. Comparison accepts
+                                        two archives of up to
+                                        10 MiB each. Encrypted
+                                        restoration allows the
+                                        additional format overhead.
+                                    </p>
+
+                                </div>
+
+                                <!-- Dynamic operation fields -->
+
+                                <div
+                                    id="extra"
+                                    class="extra-fields"
+                                >
+                                    <!-- Populated by app.mjs -->
+                                </div>
+
+                                <div class="form-actions">
+
+                                    <button
+                                        id="run"
+                                        class="button button-primary"
+                                        type="submit"
+                                    >
+                                        Run tool
+                                    </button>
+
+                                    <button
+                                        id="cancel"
+                                        class="button button-secondary"
+                                        type="button"
+                                        hidden
+                                    >
+                                        Cancel
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                            <!-- Live processing status -->
+
+                            <div
+                                id="status"
+                                class="status"
+                                role="status"
+                                aria-live="polite"
+                                aria-atomic="true"
+                            ></div>
+
+                            <noscript>
+
+                                <p class="noscript-message">
+                                    Restora requires JavaScript
+                                    to process files locally.
+                                    Enable JavaScript and reload
+                                    this page to use the tools.
+                                </p>
+
+                            </noscript>
+
+                        </section>
+
+                        <!-- Processing results -->
+
+                        <section
+                            id="results"
+                            class="results-container"
+                            aria-label="Processing results"
+                        ></section>
+
+                        <!-- Downloadable outputs -->
+
+                        <section
+                            id="downloads"
+                            class="downloads-container"
+                            aria-label="Available downloads"
+                        ></section>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             HOW IT WORKS
+        =========================================== -->
+
+        <section
+            id="how-it-works"
+            class="how-section"
+            aria-labelledby="how-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        Simple by design
+                    </div>
+
+                    <h2 id="how-title">
+                        From file to findings.
+                    </h2>
+
+                    <p>
+                        A straightforward workflow,
+                        without unnecessary uploads
+                        or account creation.
+                    </p>
+
+                </div>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <span class="step-number">
+                            01
+                        </span>
+
+                        <h3>Choose your tool</h3>
+
+                        <p>
+                            Select the operation that matches
+                            your file or backup requirements.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">
+                            02
+                        </span>
+
+                        <h3>Select your files</h3>
+
+                        <p>
+                            Provide files directly from your
+                            device and configure the operation.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">
+                            03
+                        </span>
+
+                        <h3>Process locally</h3>
+
+                        <p>
+                            Restora performs supported checks
+                            and transformations inside
+                            your browser.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">
+                            04
+                        </span>
+
+                        <h3>Review and download</h3>
+
+                        <p>
+                            Examine actual processing results
+                            and download available reports
+                            or generated files.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             SECURITY AND PRIVACY
+        =========================================== -->
+
+        <section
+            id="security"
+            class="security-section"
+            aria-labelledby="security-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        Security architecture
+                    </div>
+
+                    <h2 id="security-title">
+                        Built around your privacy.
+                    </h2>
+
+                    <p>
+                        File recovery should not require
+                        unnecessary exposure of your data.
+                    </p>
+
+                </div>
+
+                <div class="security-grid">
+
+                    <article class="security-card">
+
+                        <span class="security-tag">
+                            Privacy
+                        </span>
+
+                        <h3>Browser-local processing</h3>
+
+                        <p>
+                            Supported file operations run on
+                            your device. The application does
+                            not require a file-processing
+                            backend or permanent file storage.
+                        </p>
+
+                    </article>
+
+                    <article class="security-card">
+
+                        <span class="security-tag">
+                            Cryptography
+                        </span>
+
+                        <h3>Authenticated encryption</h3>
+
+                        <p>
+                            Secure backups use AES-256-GCM
+                            through the Web Crypto API,
+                            with password-derived keys,
+                            random salts and initialization
+                            vectors.
+                        </p>
+
+                    </article>
+
+                    <article class="security-card">
+
+                        <span class="security-tag">
+                            Integrity
+                        </span>
+
+                        <h3>Content verification</h3>
+
+                        <p>
+                            SHA-256 fingerprints and supported
+                            archive checksum checks help
+                            identify changes and verify
+                            restored file contents.
+                        </p>
+
+                    </article>
+
+                    <article class="security-card">
+
+                        <span class="security-tag">
+                            Validation
+                        </span>
+
+                        <h3>Controlled archive handling</h3>
+
+                        <p>
+                            Archive processing applies
+                            supported path validation,
+                            entry-count restrictions and
+                            expanded-size limits.
+                        </p>
+
+                    </article>
+
+                    <article class="security-card">
+
+                        <span class="security-tag">
+                            Availability
+                        </span>
+
+                        <h3>Bounded processing</h3>
+
+                        <p>
+                            File operations run in a Web Worker
+                            with cancellation and a processing
+                            timeout to help keep the interface
+                            responsive.
+                        </p>
+
+                    </article>
+
+                    <article class="security-card">
+
+                        <span class="security-tag">
+                            Preservation
+                        </span>
+
+                        <h3>Original files remain unchanged</h3>
+
+                        <p>
+                            Restora generates separate outputs
+                            for supported recovery, backup
+                            creation and restoration operations.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="limitations-panel">
+
+                    <div class="limitations-heading">
+
+                        <h3>Important limitations</h3>
+
+                        <p>
+                            Know what Restora can and cannot do.
+                        </p>
+
+                    </div>
+
+                    <ul class="limitations-list">
+
+                        <li>
+                            File signature recognition is not
+                            complete structural validation
+                            or malware detection.
+                        </li>
+
+                        <li>
+                            PDF recovery currently performs
+                            boundary extraction only.
+                            Internal structure and page
+                            readability are not verified.
+                        </li>
+
+                        <li>
+                            ZIP recovery requires a supported,
+                            readable central directory.
+                            Unsupported or failed entries
+                            are not exported as verified files.
+                        </li>
+
+                        <li>
+                            Backup completeness cannot be
+                            established without an
+                            independently trusted manifest.
+                        </li>
+
+                        <li>
+                            Restora cannot recover deleted
+                            disk sectors, overwritten data
+                            or files that have not been supplied.
+                        </li>
+
+                        <li>
+                            Encrypted backups require the
+                            correct password. Lost passwords
+                            cannot be recovered by Restora.
+                        </li>
+
+                        <li>
+                            Recovered files may still contain
+                            unsafe or malicious content.
+                            Integrity verification is not
+                            a security clearance.
+                        </li>
+
+                        <li>
+                            This application is an academic
+                            project and has not undergone an
+                            independent production security audit.
+                            Use synthetic or non-sensitive files
+                            for evaluation.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             FREQUENTLY ASKED QUESTIONS
+        =========================================== -->
+
+        <section
+            id="help"
+            class="faq-section"
+            aria-labelledby="faq-title"
+        >
+
+            <div class="container faq-layout">
+
+                <div class="section-heading">
+
+                    <div class="eyebrow">
+                        Help and information
+                    </div>
+
+                    <h2 id="faq-title">
+                        Frequently asked questions.
+                    </h2>
+
+                    <p>
+                        Understand supported operations
+                        before processing your files.
+                    </p>
+
+                </div>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Are my files uploaded anywhere?
+                        </summary>
+
+                        <p>
+                            Restora's current file-processing
+                            operations run inside your browser.
+                            The hosting provider may receive
+                            ordinary website access information,
+                            but the application does not upload
+                            your selected file contents.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Which file formats are supported?
+                        </summary>
+
+                        <p>
+                            File Inspector recognizes selected
+                            signatures including PDF, ZIP, PNG,
+                            JPEG, GIF, BMP, WebP, GZIP, RAR,
+                            7-Zip, SQLite and Restora encrypted
+                            backups. Signature recognition does
+                            not guarantee full format support.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can Restora repair every corrupted file?
+                        </summary>
+
+                        <p>
+                            No. Recovery depends on the remaining
+                            readable data and supported file
+                            structures. ZIP recovery exports
+                            verified entries, while PDF recovery
+                            currently extracts boundary candidates
+                            without verifying page readability.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            What is a backup manifest?
+                        </summary>
+
+                        <p>
+                            A backup manifest records file paths,
+                            sizes and SHA-256 fingerprints.
+                            Comparing a backup against a trusted
+                            manifest helps identify missing,
+                            modified or unexpected files.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            What is an RST file?
+                        </summary>
+
+                        <p>
+                            An RST file is Restora's versioned
+                            encrypted backup format. It contains
+                            an authenticated encrypted archive
+                            that can be restored using the
+                            correct password.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            What happens if I forget my password?
+                        </summary>
+
+                        <p>
+                            Restora does not maintain a password
+                            recovery service or store backup
+                            passwords. Keep your password securely,
+                            because losing it may make the
+                            encrypted backup inaccessible.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Why did my operation fail?
+                        </summary>
+
+                        <p>
+                            Possible reasons include unsupported
+                            formats, damaged archive structures,
+                            file size limits, incorrect passwords,
+                            processing timeouts or missing browser
+                            capabilities. Review the displayed
+                            error message for details.
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             FINAL CALL TO ACTION
+        =========================================== -->
+
+        <section class="cta-section">
+
+            <div class="container cta-inner">
+
+                <div>
+
+                    <h2>
+                        Inspect. Recover. Protect.
+                    </h2>
+
+                    <p>
+                        Take control of your files,
+                        directly from your browser.
+                    </p>
+
+                </div>
+
+                <a
+                    href="#workspace"
+                    class="button button-primary"
+                >
+                    Open Restora tools
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==============================================
+         FOOTER
+    =============================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+
+                <a
+                    href="#home"
+                    class="brand"
+                    aria-label="Restora home"
+                >
+
+                    <span
+                        class="brand-icon"
+                        aria-hidden="true"
+                    >
+                        R
+                    </span>
+
+                    <span class="brand-name">
+                        restora<span class="brand-dot">.</span>
+                    </span>
+
+                </a>
+
+                <p>
+                    Secure File Recovery, Integrity
+                    &amp; Backup Assurance Platform.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="#workspace">Tools</a>
+
+                <a href="#security">Security &amp; privacy</a>
+
+                <a href="#help">Help</a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+
+            <p>
+                RESTORA — Academic cybersecurity project.
+            </p>
+
+            <p>
+                CSSF4017P · OS, Application &amp; Cloud Security
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

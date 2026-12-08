@@ -1,0 +1,17 @@
+[
+  {
+    "name": "same.txt",
+    "size": 9,
+    "sha256": "aaa8d3c8d74ad3e8f6b1772aa9c7e0eaa528cb42fc93599ce2f125b00d4c424c"
+  },
+  {
+    "name": "report.txt",
+    "size": 15,
+    "sha256": "45b4974300853e3e3afb5d2af89c4d411d8beb7328ae4bea7e5460d0d01f62fc"
+  },
+  {
+    "name": "missing.txt",
+    "size": 9,
+    "sha256": "14bfe7b837d4188cea0cd08854da77db5aaa5fa855bc82e8a8469f9c61468a2d"
+  }
+]

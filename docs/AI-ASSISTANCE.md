@@ -1,0 +1,2 @@
+# AI assistance record
+ChatGPT assisted with architecture discussion, source revisions, test design, UI styling, synthetic fixtures and release documentation. The student reported passing earlier automated tests. Record actual final test output, manual verification, changes made independently and any course-required disclosures before submission. No independent security audit or public deployment has been verified.
